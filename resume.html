@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian G. Cerquillo - Resume</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Resume Section */
+        .resume-section {
+            background: white;
+            padding: 80px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #203a43;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #009688;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Header Section - Two Column Layout */
+        .header-section {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            flex: 0 0 250px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .info-item strong {
+            display: inline-block;
+            width: 90px;
+            font-weight: 600;
+            color: #e0f7fa;
+        }
+
+        .bio {
+            margin-top: 20px;
+        }
+
+        .bio p {
+            margin-top: 10px;
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* Education Section */
+        .education-section {
+            background: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+        }
+
+        .education-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f9fbfd;
+            border-radius: 10px;
+            border-left: 5px solid #009688;
+        }
+
+        .education-item h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .academic-year {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .academic-year h4 {
+            font-size: 1.3rem;
+            color: #009688;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* Subject List Styles */
+        .subject-list {
+            list-style-type: disc;
+            padding-left: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .subject-list li {
+            background: transparent;
+            color: #2c3e50;
+            padding: 8px 0;
+            border-radius: 0;
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .subject-list li:hover {
+            transform: translateX(5px);
+            color: #009688;
+        }
+
+        .subject-list li::marker {
+            color: #009688;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f2027;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .social-link:hover {
+            background: rgba(0, 150, 136, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 150, 136, 0.3);
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .profile-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image {
+                flex: 0 0 200px;
+            }
+
+            .profile-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .education-item {
+                padding: 20px;
+            }
+
+            .academic-year {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">CHRISTIAN G. CERQUILLO</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html" class="active">Resume</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Resume</h1>
+            <p>Education, skills, and professional background</p>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="resume-section">
+        <div class="container">
+            <!-- Header Section -->
+            <section class="header-section">
+                <div class="container">
+                    <div class="profile-container">
+                        <div class="profile-image">
+                            <img src="photo.jpg" alt="Profile picture of Christian G. Cerquillo">
+                        </div>
+                        <div class="profile-info">
+                            <h1>CHRISTIAN G. CERQUILLO</h1>
+                            <div class="info-item">
+                                <strong>Age:</strong> 21
+                            </div>
+                            <div class="info-item">
+                                <strong>Address:</strong> San Juan Bago, Bulan, Sorsogon
+                            </div>
+                            <div class="info-item">
+                                <strong>Course:</strong> Bachelor of Science in Information System
+                            </div>
+                            <div class="bio">
+                                <strong>Bio:</strong>
+                                <p>I am a Bachelor of Science in Information System student with a strong interest in technology and how it can improve business processes. My goal is to apply my knowledge in IT to eventually build and manage my own business. I am motivated by the challenge of turning ideas into solutions that create value for people and organizations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="education-section">
+                <div class="container">
+                    <h2 class="section-title">Educational Background</h2>
+
+                    <div class="education-item">
+                        <h3>College</h3>
+                        <div class="academic-year">
+                            <h4>2025-2026</h4>
+                            <ul class="subject-list">
+                                <li>IT Security and Risk Management</li>
+                                <li>Capstone Project 2</li>
+                                <li>IS Strategy Management and Acquisition</li>
+                                <li>IS Project Management 2</li>
+                                <li>Application Development and Emerging Technologies</li>
+                            </ul>
+                        </div>
+                        <div class="academic-year">
+                            <h4>2024-2025</h4>
+                            <ul class="subject-list">
+                                <li>IT Audit and Controls</li>
+                                <li>Enterprise System</li>
+                                <li>IS Project Management 1</li>
+                                <li>Evaluation of Business Performance</li>
+                                <li>Capstone Project 1</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="education-item">
+                        <h3>High School</h3>
+                        <div class="academic-year">
+                            <h4>Grade 12</h4>
+                            <ul class="subject-list">
+                                <li>Entrepreneurship</li>
+                                <li>Inquiries Investigation and Immersion</li>
+                                <li>Personal Development</li>
+                                <li>Introduction to the Philosophy</li>
+                                <li>Practical Research 2</li>
+                            </ul>
+                        </div>
+                        <div class="academic-year">
+                            <h4>Grade 11</h4>
+                            <ul class="subject-list">
+                                <li>PE and Health</li>
+                                <li>General Mathematics</li>
+                                <li>Oral Communication</li>
+                                <li>Practical Research 1</li>
+                                <li>Earth and Life Science</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/christian.cerquillo.20" target="_blank" class="social-link">
+                    <span class="social-icon">📘</span>
+                    Facebook
+                </a>
+                <a href="https://www.instagram.com/mr._c_gibs?igsh=dG42dnZoMHgzcHMz" target="_blank" class="social-link">
+                    <span class="social-icon">📷</span>
+                    Instagram
+                </a>
+                <a href="https://mail.google.com/mail/mu/mp/738/#mn" target="_blank" class="social-link">
+                    <span class="social-icon">✉️</span>
+                    Email
+                </a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Christian G. Cerquillo. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
